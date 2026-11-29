@@ -56,6 +56,8 @@ node ../analyze.mjs captures/follow-up.json
 
 The verified outcome requires both the expected private IP and a successful read of the synthetic Blob from both networks. If Azure returns an error or no observations, preserve the error and verify permissions and VM-agent connectivity before making a recovery claim.
 
+Check the full sequence with `node ../verify-recovery.mjs captures/baseline.json captures/incident.json captures/follow-up.json`. The verifier requires matching endpoints and client networks, ordered capture timestamps, and verified private reads from both networks before and after the DNS incident. Its elapsed time is the interval between the incident and follow-up observations.
+
 ## Teardown
 
 Keep a redacted copy of the reports. Run `terraform destroy` from the same workspace and review the planned deletions. Confirm the lab resource group, disks, IPs, endpoint, storage account, and DNS zone are gone. If Terraform was interrupted, check the Azure resource group directly and remove any leftover lab resources after verifying their names. [Azure Cost Management budgets](https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets)
