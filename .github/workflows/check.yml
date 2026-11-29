@@ -1,0 +1,20 @@
+name: Evidence analyzer checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test
+      - run: node analyze.mjs examples/dns-link-incident.json > /tmp/replay-report.md
+      - run: diff examples/dns-link-incident.md /tmp/replay-report.md

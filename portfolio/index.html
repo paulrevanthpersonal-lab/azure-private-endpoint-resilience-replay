@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Three hands-on cloud reliability projects by Paul Revanth Madasu. Explore Azure networking, Kubernetes release checks, and PostgreSQL recovery.">
+  <meta name="theme-color" content="#0b0d10">
+  <title>Cloud Reliability Portfolio · Paul Revanth Madasu</title>
+  <link rel="icon" href="assets/portfolio-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script src="assets/portfolio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a href="./" class="wordmark"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Paul Revanth Madasu</span></a>
+      <div class="nav-links"><a href="#projects">Projects</a><a href="https://github.com/paulrevanthpersonal-lab">GitHub</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="role">Cloud Support Engineering</p>
+        <h1 id="hero-title">Cloud systems<br>under pressure.</h1>
+        <p class="lede">Three interactive labs for the moments that matter: a broken network path, a bad release, and a restore with missing data.</p>
+        <a class="primary" href="#projects">Explore the labs</a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <img class="hero-image" src="assets/cloud-rig.webp" alt="" width="1536" height="1024" hidden>
+        <div class="hero-ring"></div>
+      </div>
+      <dl class="hero-stack" aria-label="Portfolio technologies">
+        <div><dt>Networking</dt><dd>Azure Private Link</dd></div>
+        <div><dt>Release safety</dt><dd>Kubernetes · Argo</dd></div>
+        <div><dt>Recovery</dt><dd>PostgreSQL</dd></div>
+      </dl>
+    </section>
+    <section class="projects shell" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">Run the demos.</h2>
+        <p>Each lab starts with a realistic failure and ends with the evidence needed to make a decision.</p>
+      </div>
+      <div class="project-list">
+        <article class="project">
+          <div class="project-copy">
+            <p class="project-domain">Azure networking</p>
+            <h3>Private Endpoint Resilience Replay</h3>
+            <p>Compare what two networks see, trace the failure to DNS, and replay the verified repair.</p>
+            <div class="project-links"><a class="primary" href="https://paulrevanthpersonal-lab.github.io/azure-private-endpoint-resilience-replay/">Open demo</a><a class="secondary" data-repo="azure-private-endpoint-resilience-replay" href="https://github.com/paulrevanthpersonal-lab/azure-private-endpoint-resilience-replay#readme">Read project README</a></div>
+          </div>
+          <div class="signal-panel azure" aria-label="Example diagnosis: Network A resolves the private IP. Network B is missing its private DNS zone link.">
+            <div class="signal-title"><span>DNS comparison</span><span>Incident replay</span></div>
+            <div class="signal-body">
+              <div class="signal-row"><span>Network A</span><strong class="pass"><i></i>Private IP resolved</strong></div>
+              <div class="signal-route" aria-hidden="true"><i></i><b></b><i></i></div>
+              <div class="signal-row"><span>Network B</span><strong class="warn"><i></i>Zone link missing</strong></div>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-copy">
+            <p class="project-domain">Kubernetes releases</p>
+            <h3>Kubernetes Release Guard</h3>
+            <p>Run a real ticket workflow on the candidate before deciding whether users should receive it.</p>
+            <div class="project-links"><a class="primary" href="https://paulrevanthpersonal-lab.github.io/kubernetes-release-guard/">Open demo</a><a class="secondary" data-repo="kubernetes-release-guard" href="https://github.com/paulrevanthpersonal-lab/kubernetes-release-guard#readme">Read project README</a></div>
+          </div>
+          <div class="signal-panel kube" aria-label="Example release: health check passed, ticket creation failed, promotion blocked.">
+            <div class="signal-title"><span>Pre-promotion gate</span><span>Candidate v2</span></div>
+            <div class="signal-body">
+              <div class="signal-row"><span>Health probe</span><strong class="pass"><i></i>Passed</strong></div>
+              <div class="signal-row"><span>Ticket workflow</span><strong class="fail"><i></i>Failed</strong></div>
+              <div class="signal-row emphasis"><span>Release decision</span><strong class="fail">Promotion blocked</strong></div>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="project-copy">
+            <p class="project-domain">Disaster recovery</p>
+            <h3>Cloud Restore Proof</h3>
+            <p>Restore two database backups and check what the application can actually read after each run.</p>
+            <div class="project-links"><a class="primary" href="https://paulrevanthpersonal-lab.github.io/cloud-restore-proof/">Open demo</a><a class="secondary" data-repo="cloud-restore-proof" href="https://github.com/paulrevanthpersonal-lab/cloud-restore-proof#readme">Read project README</a></div>
+          </div>
+          <div class="signal-panel restore" aria-label="Example recoveries: the older backup misses an expected ticket. The newer backup verifies it.">
+            <div class="signal-title"><span>Application verification</span><span>Restore comparison</span></div>
+            <div class="signal-body">
+              <div class="signal-row"><span>Older backup</span><strong class="warn"><i></i>Ticket missing</strong></div>
+              <div class="signal-row"><span>Newer backup</span><strong class="pass"><i></i>Ticket verified</strong></div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="sample-disclosure">Browser demos use fictional scenarios. Each project documents its runnable lab and verification scope.</p>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Paul Revanth Madasu</span><a href="https://github.com/paulrevanthpersonal-lab">GitHub profile</a></footer>
+</body>
+</html>

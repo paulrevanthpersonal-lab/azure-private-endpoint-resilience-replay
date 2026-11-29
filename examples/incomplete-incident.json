@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "label": "Missing peered network samples",
+  "hostname": "cloudatlaslab.blob.core.windows.net",
+  "endpoint": {
+    "id": "PE-01",
+    "state": "approved",
+    "privateIp": "10.10.2.4"
+  },
+  "zone": {
+    "id": "ZONE-01",
+    "name": "privatelink.blob.core.windows.net",
+    "links": [
+      {
+        "network": "primary",
+        "state": "completed"
+      },
+      {
+        "network": "peered",
+        "state": "completed"
+      }
+    ]
+  },
+  "networks": [
+    {
+      "id": "primary",
+      "label": "Primary network",
+      "dnsMode": "azure",
+      "dns": {
+        "id": "DNS-01",
+        "host": "cloudatlaslab.blob.core.windows.net",
+        "status": "resolved",
+        "answers": [
+          "10.10.2.4"
+        ]
+      },
+      "probe": {
+        "id": "READ-01",
+        "host": "cloudatlaslab.blob.core.windows.net",
+        "targetIp": "10.10.2.4",
+        "status": "ok"
+      }
+    },
+    {
+      "id": "peered",
+      "label": "Peered network",
+      "dnsMode": "azure",
+      "dns": null,
+      "probe": null
+    }
+  ]
+}
