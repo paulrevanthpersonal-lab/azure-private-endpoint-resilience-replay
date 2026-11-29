@@ -18,3 +18,16 @@ jobs:
       - run: node --test
       - run: node analyze.mjs examples/dns-link-incident.json > /tmp/replay-report.md
       - run: diff examples/dns-link-incident.md /tmp/replay-report.md
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.12.2"
+      - run: terraform fmt -check
+      - run: terraform init -backend=false -input=false -lockfile=readonly
+      - run: terraform validate

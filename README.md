@@ -131,6 +131,8 @@ The browser and command line call the same modules. The rules check approval, DN
 
 Run `node --test` to check the healthy, degraded, and recovered paths. The tests also cover malformed evidence, duplicate IDs, unexpected hostnames, mixed DNS answers, correct DNS with a failed private connection, and reproducible report output.
 
+The Terraform configuration passed local formatting and validation checks against the locked AzureRM provider. GitHub Actions repeats those checks without an Azure account. A live Azure deployment and capture remain optional.
+
 For a manual browser check, replay the three missing-link stages, import the pending-approval example, and export the resulting report. Look for a matching pair of approval findings in the download. After any user interface change, repeat this on a narrow screen and check that the complete flow remains accessible with the keyboard.
 
 To collect live Azure evidence, use an isolated subscription or sandbox resource group and follow the [Azure lab walkthrough](lab/README.md). The walkthrough uses managed identity and a disposable synthetic Blob. Review the price estimate and teardown before provisioning.
